@@ -1,5 +1,12 @@
+#!name=Locket Gold by chicuong
+#!desc=Mở khóa Photobooth, Quay dài, Filters cho Locket
+#!author=chicuong
+#!category=Locket
+#!icon=https://cdn-icons-png.flaticon.com/512/5968/5968292.png
+#!homepage=https://cuong21032.github.io/locket-pro/
+
 [General]
-update-url = https://dinhduyvinh.tech/i/LocketGold_by_duyvinh09_c813d6d8…6dbe1b4000e720000bc43b2a09f7437606522a9edeea1daf21e.sgmodule
+update-url = https://cuong21032.github.io/locket-pro/LocketGold_by_chicuong.sgmodule
 
 [Rule]
 AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
@@ -7,27 +14,23 @@ AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP),(DEST-P
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [URL Rewrite]
-^https:\/\/api\.locketcamera\.com\/generateFilteredImage https://locket.dinhduyvinh.tech/generateFilteredImage 307
+^https:\/\/api\.locketcamera\.com\/generateFilteredImage https://cuong21032.github.io/locket-pro/generateFilteredImage 307
 
 [Script]
-# RevenueCat - script hiện tại
-locket_revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://locket.dinhduyvinh.tech/js/Locket_Duyvinh09.js, requires-body=true, max-size=-1, timeout=60
+# RevenueCat
+locket_revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://cuong21032.github.io/locket-pro/js/Locket_Chicuong.js, requires-body=true, max-size=-1, timeout=60
 
 # Xóa header cache
-locket_delete_header = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://locket.dinhduyvinh.tech/js/deleteHeader.js, timeout=60
+locket_delete_header = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://cuong21032.github.io/locket-pro/js/deleteHeader.js, timeout=60
 
-# Firebase Remote Config
-locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://locket.dinhduyvinh.tech/js/Locket_Unlocked.js?widget_frame=https%3A%2F%2Fi.ibb.co%2F1Yt1Dzzy%2FShin-chan-1.png, requires-body=true, max-size=-1, timeout=60
+# Firebase Remote Config — Mở khóa Gold
+locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Unlocked.js?widget_frame=https%3A%2F%2Fi.ibb.co%2F1Yt1Dzzy%2FShin-chan-1.png, requires-body=true, max-size=-1, timeout=60
 
 # AI Filter / Photobooth
-locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://locket.dinhduyvinh.tech/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=120
+locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=120
 
-# Quote / Breaking News captions
-locket_captions = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$, script-path=https://locket.dinhduyvinh.tech/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=35
+# Quote captions
+locket_captions = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=35
 
 [MITM]
-ca-passphrase = U7YW0ols
-ca-p12 = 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
-enable = true
-hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com
+hostname = api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com
