@@ -1,10 +1,10 @@
 [General]
-update-url = https://raw.githubusercontent.com/vuong2023/shad/main/modules/Locket_ohb.sgmodule
+update-url = https://raw.githubusercontent.com/Chicuong2026/shad/main/modules/Locket_Cchuong.sgmodule
 
 [Script]
-# ~ By Vuong2023
+# ~ By Chicuong2026
 # ～ Egern transfer to Shadowrocket & Surge & LanceX
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/vuong2023/shad/main/js/Locket_Ohoang7.js, requires-body=true, max-size=-1, timeout=160
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/vuong2023/shad/main/js/Locket_Chicuong.js, requires-body=true, max-size=-1, timeout=160
 deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/vuong2023/shad/main/js/deleteHeader.js, timeout=160
 
 [MITM]
