@@ -1,16 +1,54 @@
-[General]
-update-url = https://raw.githubusercontent.com/Chicuong2026/shad/main/modules/Locket_Cchuong.sgmodule
+// ========== ID Mapping ==========
+const mapping = {
+    '8E88BD8A68E78A5A88E7A8A8': [
+        'vip+watch_vip'
+    ],
+    'Locket': ['Gold']
+};
 
-[Script]
-# ~ By Chicuong2026
-# ～ Egern transfer to Shadowrocket & Surge & LanceX
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/vuong2023/shad/main/js/Locket_Chicuong.js, requires-body=true, max-size=-1, timeout=160
-deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/vuong2023/shad/main/js/deleteHeader.js, timeout=160
+// ========== CẤU HÌNH THỜI GIAN VIDEO ==========
+const MAX_VIDEO_DURATION = 160; // ✅ 160 GIÂY!
 
-[MITM]
-ca-passphrase = 6HiWZSMs
-ca-p12 = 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
-enable = true
-h2 = true
-hostname = %APPEND% api.revenuecat.com
+// ========== Phần cố định ==========
+var ua = $request.headers['User-Agent'] || $request.headers['user-agent'];
+var obj = JSON.parse($response.body);
+
+obj.Attention = "Chúc mừng bạn! Vui lòng không bán hoặc chia sẻ cho người khác!";
+
+// Thông tin đăng ký Gold giả lập
+var chicuong = {
+    is_sandbox: false,
+    ownership_type: "PURCHASED",
+    billing_issues_detected_at: null,
+    period_type: "normal",
+    expires_date: "2099-12-18T01:04:17Z",
+    grace_period_expires_date: null,
+    unsubscribe_detected_at: null,
+    original_purchase_date: "2024-07-28T01:04:17Z",
+    purchase_date: "2024-07-28T01:04:17Z",
+    store: "app_store"
+};
+
+chicuong.expires_date = "2099-12-18T01:04:17Z";
+chicuong.product_identifier = "com.locket.gold.yearly";
+
+const match = Object.keys(mapping).find(e => ua.includes(e));
+if (match) {
+    let [e, s] = mapping[match];
+    chicuong.entitlements = {
+        [e]: {
+            expires_date: "2099-12-18T01:04:17Z",
+            product_identifier: "com.locket.gold.yearly",
+            purchase_date: "2024-07-28T01:04:17Z",
+            max_video_duration: MAX_VIDEO_DURATION
+        }
+    };
+    chicuong.subscriptions = {
+        [s]: chicuong
+    };
+    obj.subscriber.subscriptions[s] = chicuong;
+    obj.subscriber.entitlements[e] = chicuong;
+}
+
+$done({ body: JSON.stringify(obj) });
+
