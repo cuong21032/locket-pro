@@ -1,0 +1,19 @@
+const ChiCuong = {
+  name: "Bùi Trần Chí Cường",
+  location: "Vietnam 🇻🇳",
+
+  interests: [
+    "Software Development",
+    "Full-stack Development",
+    "Web & Mobile Applications",
+  ],
+
+  mindset: [
+    "Stay curious and keep learning",
+    "Turn ideas into practical applications",
+    "Learn, experiment, and grow with every project",
+  ],
+
+  openTo: ["Collaboration", "Exciting projects"],
+  motto: "Great things are built one line of code at a time.",
+};
