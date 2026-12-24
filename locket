@@ -1,36 +1,9 @@
-#!name=Locket Gold by chicuong
-#!desc=Mở khóa Photobooth, Quay dài, Filters cho Locket
-#!author=chicuong
-#!category=Locket
-#!icon=https://cdn-icons-png.flaticon.com/512/5968/5968292.png
-#!homepage=https://cuong21032.github.io/locket-pro/
-
 [General]
-update-url = https://cuong21032.github.io/locket-pro/LocketGold_by_chicuong.sgmodule
-
-[Rule]
-AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
-
-[URL Rewrite]
-^https:\/\/api\.locketcamera\.com\/generateFilteredImage https://cuong21032.github.io/locket-pro/generateFilteredImage 307
+update-url = https://raw.githubusercontent.com/DungHoang120401/Nobita/refs/heads/main/Module/Locket_Gold_Chicuong.sgmodule
 
 [Script]
-# RevenueCat
-locket_revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://cuong21032.github.io/locket-pro/js/Locket_Chicuong.js, requires-body=true, max-size=-1, timeout=60
-
-# Xóa header cache
-locket_delete_header = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://cuong21032.github.io/locket-pro/js/deleteHeader.js, timeout=60
-
-# Firebase Remote Config — Mở khóa Gold
-locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Unlocked.js?widget_frame=https%3A%2F%2Fi.ibb.co%2F1Yt1Dzzy%2FShin-chan-1.png, requires-body=true, max-size=-1, timeout=60
-
-# AI Filter / Photobooth
-locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=120
-
-# Quote captions
-locket_captions = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateCaption(?:\?.*)?$, script-path=https://cuong21032.github.io/locket-pro/js/Locket_Filters.js, requires-body=true, max-size=-1, timeout=35
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts$|subscribers\/[^/]+$), script-path=https://raw.githubusercontent.com/Chicuong/Nobita/refs/heads/main/Scripts/Locket_Gold.js, requires-body=true, max-size=-1, timeout=120
+deleteHeader = type=http-request, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/Chicuong/bo/refs/heads/main/Scripts/LKG_delete_header.js, timeout=120
 
 [MITM]
-hostname = api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com
+hostname = %APPEND% api.revenuecat.com
