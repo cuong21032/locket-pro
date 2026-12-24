@@ -1,0 +1,7 @@
+#!name=Locket Pro Network
+#!desc=Locket network configuration
+#!author=cuong21032
+
+[Rule]
+DOMAIN-SUFFIX,locket.camera,DIRECT
+FINAL,DIRECT
